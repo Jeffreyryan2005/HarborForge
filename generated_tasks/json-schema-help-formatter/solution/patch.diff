@@ -1,0 +1,31 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..e6bf8d0 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -4,6 +4,11 @@ import collections.abc as cabc
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
++
++def _json_dump_default(obj: object) -> str:
++    return str(obj)
++
++
+ from ._compat import term_len
+ from .parser import _split_opt
+ 
+@@ -294,6 +299,14 @@ class HelpFormatter:
+         finally:
+             self.dedent()
+ 
++    def write_json_schema(self, data: dict) -> None:
++        import json
++
++        try:
++            self.write(json.dumps(data, default=_json_dump_default))
++        except (TypeError, ValueError) as e:
++            raise TypeError(f"Failed to serialize help data to JSON: {e}") from e
++
+     def getvalue(self) -> str:
+         """Returns the buffer contents."""
+         return "".join(self.buffer)

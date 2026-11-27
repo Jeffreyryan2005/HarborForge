@@ -1,0 +1,8 @@
+[
+  "tests/test_json_schema_help_formatter.py::test_write_json_schema_basic",
+  "tests/test_json_schema_help_formatter.py::test_write_json_schema_invalid_input_raises_error",
+  "tests/test_json_schema_help_formatter.py::test_write_json_schema_nested_commands",
+  "tests/test_json_schema_help_formatter.py::test_write_json_schema_non_serializable_types",
+  "tests/test_json_schema_help_formatter.py::test_write_json_schema_parameter_structure",
+  "tests/test_json_schema_help_formatter.py::test_write_json_schema_preserves_existing_buffer"
+]

@@ -1,0 +1,8 @@
+[
+  "tests/test_option_alias_prefix_normalizer.py::test_add_alias_empty_raises_value_error",
+  "tests/test_option_alias_prefix_normalizer.py::test_add_alias_unknown_canonical_raises_value_error",
+  "tests/test_option_alias_prefix_normalizer.py::test_normalize_alias_ambiguous_prefix_raises_bad_option_usage",
+  "tests/test_option_alias_prefix_normalizer.py::test_normalize_alias_exact_match",
+  "tests/test_option_alias_prefix_normalizer.py::test_normalize_alias_unique_prefix",
+  "tests/test_option_alias_prefix_normalizer.py::test_parser_parses_alias_successfully"
+]

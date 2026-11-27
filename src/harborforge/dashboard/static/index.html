@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarborForge — Innodata Coding Task Factory</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2f;
+      --panel-2: #192340;
+      --border: #263358;
+      --text: #e8eefc;
+      --muted: #93a4c8;
+      --accent: #38bdf8;
+      --orange: #f97316;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      padding: 20px 32px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(90deg, #0b1020 0%, #101b3a 100%);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .badge { background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.35); }
+    main { max-width: 1360px; margin: 0 auto; padding: 24px 32px; display: grid; gap: 24px; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .card .val { font-size: 28px; font-weight: 700; margin-top: 6px; }
+    .layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+    .list { display: grid; gap: 10px; }
+    .task-item {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .task-item:hover, .task-item.active { border-color: var(--accent); background: var(--panel-2); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+    .pill.pass { background: rgba(34,197,94,0.16); color: var(--green); }
+    .pill.fail { background: rgba(239,68,68,0.16); color: var(--red); }
+    .pill.dim { background: rgba(249,115,22,0.16); color: var(--orange); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
+    .tab { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .tab.active { color: var(--text); border-color: var(--accent); background: rgba(56,189,248,0.12); }
+    pre { background: #070b16; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow: auto; max-height: 540px; font-size: 12.5px; color: #dbeafe; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h2 style="margin:0;">HarborForge Task Factory</h2>
+      <span class="badge">Harbor v0.25.x &bull; Team TwinTech</span>
+    </div>
+    <div style="color:var(--muted);font-size:13px;">Innodata AI Hackathon &mdash; Track 1</div>
+  </header>
+  <main>
+    <section class="cards" id="kpi-cards"></section>
+    <section class="card">
+      <h3 style="margin-top:0;">Validation Matrix &amp; Mutation Testing Evidence</h3>
+      <table id="matrix-table">
+        <thead>
+          <tr><th>Task</th><th>Dimension</th><th>Harbor Lint</th><th>Baseline (nop)</th><th>Oracle</th><th>Mutants Killed</th><th>Spec Audit</th><th>Result</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section class="card" id="benchmark-card" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <h3 style="margin:0;">Blind Multi-Model Evaluation (<code>instruction.md</code> only, Zero Leakage)</h3>
+        <div id="benchmark-summary" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+      </div>
+      <table id="benchmark-table" style="margin-top:12px;">
+        <thead>
+          <tr><th>Task</th><th>Evaluated Model</th><th>Patch Applied</th><th>F2P</th><th>P2P Regressions</th><th>Reward</th><th>Latency</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section class="layout">
+      <div class="list" id="task-list"></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 id="detail-title" style="margin:0;">Select a task package</h3>
+          <span id="detail-meta" style="color:var(--muted);font-size:12px;"></span>
+        </div>
+        <div class="tabs" id="detail-tabs" style="margin-top:14px;">
+          <button class="tab active" data-tab="instruction_md">instruction.md</button>
+          <button class="tab" data-tab="patch_diff">solution/patch.diff</button>
+          <button class="tab" data-tab="feature_tests">tests/feature_tests</button>
+          <button class="tab" data-tab="task_toml">task.toml</button>
+          <button class="tab" data-tab="dockerfile">environment/Dockerfile</button>
+          <button class="tab" data-tab="test_sh">tests/test.sh</button>
+        </div>
+        <pre id="detail-code">Loading...</pre>
+      </div>
+    </section>
+  </main>
+  <script>
+    let currentDetail = null;
+    let currentTab = 'instruction_md';
+
+    async function load() {
+      const res = await fetch('/api/overview');
+      const data = await res.json();
+      const valById = Object.fromEntries((data.validations || []).map(v => [v.task_id, v]));
+      const validCount = (data.validations || []).filter(v => v.valid_matrix).length;
+      const totalMut = (data.validations || []).reduce((a, v) => a + (v.mutation_report?.total_mutants || 0), 0);
+      const killedMut = (data.validations || []).reduce((a, v) => a + (v.mutation_report?.killed_mutants || 0), 0);
+      const dims = new Set((data.tasks || []).map(t => t.dimension));
+
+      document.getElementById('kpi-cards').innerHTML = `
+        <div class="card"><div class="label">Generated Tasks</div><div class="val">${data.tasks_count}</div></div>
+        <div class="card"><div class="label">Matrix Validated</div><div class="val" style="color:var(--green)">${validCount}/${data.tasks_count}</div></div>
+        <div class="card"><div class="label">Orthogonal Dimensions</div><div class="val" style="color:var(--accent)">${dims.size}</div></div>
+        <div class="card"><div class="label">Mutant Kill Rate</div><div class="val" style="color:var(--orange)">${totalMut ? Math.round((killedMut/totalMut)*100)+'%' : 'N/A'}</div></div>
+      `;
+
+      const tbody = document.querySelector('#matrix-table tbody');
+      tbody.innerHTML = (data.tasks || []).map(t => {
+        const v = valById[t.task_id];
+        const lint = v ? (v.static_audit?.passed ? '<span class="pill pass">PASS</span>' : '<span class="pill fail">FAIL</span>') : '—';
+        const nop = v?.nop_run?.reward !== null && v?.nop_run?.reward !== undefined ? v.nop_run.reward : '—';
+        const ora = v?.oracle_run?.reward !== null && v?.oracle_run?.reward !== undefined ? v.oracle_run.reward : '—';
+        const mut = v?.mutation_report ? `${v.mutation_report.killed_mutants}/${v.mutation_report.total_mutants}` : '—';
+        const spec = v?.spec_audit?.task_specification_check || '—';
+        const ok = v ? (v.valid_matrix ? '<span class="pill pass">VALID</span>' : '<span class="pill fail">INVALID</span>') : '—';
+        return `<tr><td><b>${t.task_id}</b></td><td><span class="pill dim">${t.dimension}</span></td><td>${lint}</td><td>${nop}</td><td>${ora}</td><td>${mut}</td><td>${spec}</td><td>${ok}</td></tr>`;
+      }).join('');
+
+      const listEl = document.getElementById('task-list');
+      listEl.innerHTML = (data.tasks || []).map((t, idx) => `
+        <div class="task-item ${idx===0?'active':''}" onclick="selectTask('${t.task_id}', this)">
+          <div style="font-weight:600;">${t.task_id}</div>
+          <div style="font-size:12px;color:var(--muted);margin:4px 0;">${t.description}</div>
+          <span class="pill dim">${t.dimension}</span>
+        </div>
+      `).join('');
+
+      if (data.benchmark?.outcomes?.length) {
+        document.getElementById('benchmark-card').style.display = 'block';
+        const means = Object.entries(data.benchmark.mean_reward_by_model || {});
+        document.getElementById('benchmark-summary').innerHTML = means.map(([m, v]) =>
+          `<span class="badge">${m}: <b>${(v * 100).toFixed(1)}%</b></span>`
+        ).join('');
+        document.querySelector('#benchmark-table tbody').innerHTML = data.benchmark.outcomes.map(o => {
+          const rw = o.reward !== null && o.reward !== undefined ? Number(o.reward).toFixed(2) : 'ERR';
+          const pillCls = o.reward >= 0.99 ? 'pass' : (o.reward > 0 ? 'dim' : 'fail');
+          return `<tr><td><b>${o.task_id}</b></td><td>${o.model_id}</td><td>${o.patch_applied ? '<span class="pill pass">YES</span>' : '<span class="pill fail">NO</span>'}</td><td>${o.fail_to_pass_passed}/${o.fail_to_pass_total}</td><td>${o.pass_to_pass_passed}/${o.pass_to_pass_total}</td><td><span class="pill ${pillCls}">${rw}</span></td><td>${o.duration_sec}s</td></tr>`;
+        }).join('');
+      }
+
+      if (data.tasks?.length) selectTask(data.tasks[0].task_id, listEl.firstElementChild);
+    }
+
+    async function selectTask(taskId, el) {
+      document.querySelectorAll('.task-item').forEach(x => x.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const res = await fetch('/api/tasks/' + encodeURIComponent(taskId));
+      currentDetail = await res.json();
+      document.getElementById('detail-title').textContent = taskId;
+      document.getElementById('detail-meta').textContent = `F2P tests: ${currentDetail.fail_to_pass.length} | P2P baseline tests: ${currentDetail.pass_to_pass_count}`;
+      renderTab();
+    }
+
+    function renderTab() {
+      if (!currentDetail) return;
+      let txt = '';
+      if (currentTab === 'feature_tests') {
+        txt = Object.entries(currentDetail.feature_tests || {}).map(([k, v]) => `// ${k}\n${v}`).join('\n\n');
+      } else {
+        txt = currentDetail[currentTab] || '(empty)';
+      }
+      document.getElementById('detail-code').textContent = txt;
+    }
+
+    document.getElementById('detail-tabs').addEventListener('click', e => {
+      if (!e.target.dataset.tab) return;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      currentTab = e.target.dataset.tab;
+      renderTab();
+    });
+
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..1726557 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -397,6 +397,7 @@ class Context:
+             default_map = parent.default_map.get(info_name)
+ 
+         self.default_map = default_map
++        self._timing_hooks: list[t.Callable[[Context, float], None]] = []
+ 
+         #: This flag indicates if a subcommand is going to be executed. A
+         #: group callback can use this information to figure out if it's
+@@ -842,13 +843,42 @@ class Context:
+         """
+         return self.command.get_help(self)
+ 
++    def add_timing_hook(self, callback: t.Callable[[Context, float], None]) -> None:
++        """Register a timing hook on the current context.
++
++        :param callback: A callable accepting ``(ctx, duration)``.
++        """
++        self._timing_hooks.append(callback)
++
++    def invoke_timing_hooks(self, ctx: Context, duration: float) -> None:
++        """Invoke all registered timing hooks with (ctx, duration)."""
++        hooks = list(self._timing_hooks)
++        if ctx and ctx._timing_hooks:
++            for h in ctx._timing_hooks:
++                if h not in hooks:
++                    hooks.append(h)
++        parent = self.parent
++        while parent is not None:
++            for h in parent._timing_hooks:
++                if h not in hooks:
++                    hooks.append(h)
++            parent = parent.parent
++        for hook in hooks:
++            try:
++                hook(ctx, duration)
++            except Exception:
++                pass
++
+     def _make_sub_context(self, command: Command) -> Context:
+         """Create a new context of the same type as this context, but
+         for a new command.
+ 
+         :meta private:
+         """
+-        return type(self)(command, info_name=command.name, parent=self)
++        rv = type(self)(command, info_name=command.name, parent=self)
++        if self._timing_hooks:
++            rv._timing_hooks.extend(self._timing_hooks)
++        return rv
+ 
+     @t.overload
+     def invoke(
+@@ -907,8 +937,14 @@ class Context:
+         else:
+             ctx = self
+ 
+-        with augment_usage_errors(self), ctx:
+-            return callback(*args, **kwargs)
++        import time
++        start_time = time.time()
++        try:
++            with augment_usage_errors(self), ctx:
++                return callback(*args, **kwargs)
++        finally:
++            duration = time.time() - start_time
++            self.invoke_timing_hooks(ctx, duration)
+ 
+     def forward(self, cmd: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any:
+         """Similar to :meth:`invoke` but fills in default keyword
+@@ -1076,6 +1112,26 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self._timing_hooks: list[t.Callable[[Context, float], None]] = []
++
++    def invoke_timing_hooks(self, ctx: Context, duration: float) -> None:
++        """Invoke timing hooks associated with the command or context."""
++        hooks = list(self._timing_hooks)
++        if ctx and ctx._timing_hooks:
++            for h in ctx._timing_hooks:
++                if h not in hooks:
++                    hooks.append(h)
++        curr_ctx = ctx
++        while curr_ctx is not None:
++            for h in curr_ctx._timing_hooks:
++                if h not in hooks:
++                    hooks.append(h)
++            curr_ctx = curr_ctx.parent
++        for hook in hooks:
++            try:
++                hook(ctx, duration)
++            except Exception:
++                pass
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {

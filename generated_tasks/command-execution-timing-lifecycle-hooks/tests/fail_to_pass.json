@@ -1,0 +1,8 @@
+[
+  "tests/test_command_execution_timing_lifecycle_hooks.py::test_add_timing_hook_basic",
+  "tests/test_command_execution_timing_lifecycle_hooks.py::test_multiple_timing_hooks_order",
+  "tests/test_command_execution_timing_lifecycle_hooks.py::test_timing_hook_exception_suppression",
+  "tests/test_command_execution_timing_lifecycle_hooks.py::test_timing_hook_execution_during_command_invoke",
+  "tests/test_command_execution_timing_lifecycle_hooks.py::test_timing_hook_on_aborted_command",
+  "tests/test_command_execution_timing_lifecycle_hooks.py::test_timing_hook_parent_context_propagation"
+]

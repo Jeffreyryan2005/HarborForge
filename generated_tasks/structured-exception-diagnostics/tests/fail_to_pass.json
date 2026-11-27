@@ -1,0 +1,8 @@
+[
+  "tests/test_structured_exception_diagnostics.py::test_bad_parameter_to_dict",
+  "tests/test_structured_exception_diagnostics.py::test_base_exception_to_dict",
+  "tests/test_structured_exception_diagnostics.py::test_exception_hierarchy_codes",
+  "tests/test_structured_exception_diagnostics.py::test_missing_parameter_to_dict",
+  "tests/test_structured_exception_diagnostics.py::test_no_such_option_to_dict",
+  "tests/test_structured_exception_diagnostics.py::test_to_dict_handles_none_params"
+]

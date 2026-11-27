@@ -1,0 +1,8 @@
+[
+  "tests/test_custom_numeric_unit_type_coercion.py::test_datasize_basic_and_decimal_units",
+  "tests/test_custom_numeric_unit_type_coercion.py::test_datasize_binary_units_and_case_insensitivity",
+  "tests/test_custom_numeric_unit_type_coercion.py::test_datasize_invalid_inputs_raise_bad_parameter",
+  "tests/test_custom_numeric_unit_type_coercion.py::test_duration_basic_and_time_units",
+  "tests/test_custom_numeric_unit_type_coercion.py::test_duration_invalid_inputs_raise_bad_parameter",
+  "tests/test_custom_numeric_unit_type_coercion.py::test_duration_numeric_passthrough_and_case_insensitivity"
+]

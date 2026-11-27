@@ -1,0 +1,987 @@
+{
+  "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+  "repo_slug": "open-source-parsers/jsoncpp",
+  "base_commit": "8519b8381f3c741ad1421f88237b1deda0b11412",
+  "tag_or_ref": "",
+  "language": "cpp",
+  "test_runner": "cmake_ctest",
+  "license_id": "MIT",
+  "build_commands": [
+    "cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DJSONCPP_WITH_TESTS=ON",
+    "cmake --build build -j$(nproc)"
+  ],
+  "test_command": "ctest --test-dir build --output-on-failure",
+  "modules": [
+    {
+      "rel_path": "include/json/allocator.h",
+      "lines": 100,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "include/json/assertions.h",
+      "lines": 61,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "include/json/config.h",
+      "lines": 153,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "include/json/forwards.h",
+      "lines": 45,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "StreamWriter",
+          "kind": "class",
+          "signature": "class StreamWriter",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StreamWriterBuilder",
+          "kind": "class",
+          "signature": "class StreamWriterBuilder",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Writer",
+          "kind": "class",
+          "signature": "class Writer",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "FastWriter",
+          "kind": "class",
+          "signature": "class FastWriter",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StyledWriter",
+          "kind": "class",
+          "signature": "class StyledWriter",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StyledStreamWriter",
+          "kind": "class",
+          "signature": "class StyledStreamWriter",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Reader",
+          "kind": "class",
+          "signature": "class Reader",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReader",
+          "kind": "class",
+          "signature": "class CharReader",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderBuilder",
+          "kind": "class",
+          "signature": "class CharReaderBuilder",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Features",
+          "kind": "class",
+          "signature": "class Features",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StaticString",
+          "kind": "class",
+          "signature": "class StaticString",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Path",
+          "kind": "class",
+          "signature": "class Path",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "PathArgument",
+          "kind": "class",
+          "signature": "class PathArgument",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Value",
+          "kind": "class",
+          "signature": "class Value",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueIteratorBase",
+          "kind": "class",
+          "signature": "class ValueIteratorBase",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueIterator",
+          "kind": "class",
+          "signature": "class ValueIterator",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueConstIterator",
+          "kind": "class",
+          "signature": "class ValueConstIterator",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueMembersView",
+          "kind": "class",
+          "signature": "class ValueMembersView",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueConstMembersView",
+          "kind": "class",
+          "signature": "class ValueConstMembersView",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "include/json/json.h",
+      "lines": 15,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "include/json/json_features.h",
+      "lines": 62,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "Features",
+          "kind": "class",
+          "signature": "class Features",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "include/json/reader.h",
+      "lines": 440,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "Reader",
+          "kind": "class",
+          "signature": "class Reader",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StructuredError",
+          "kind": "class",
+          "signature": "class StructuredError",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Token",
+          "kind": "class",
+          "signature": "class Token",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ErrorInfo",
+          "kind": "class",
+          "signature": "class ErrorInfo",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReader",
+          "kind": "class",
+          "signature": "class CharReader",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StructuredError",
+          "kind": "class",
+          "signature": "class StructuredError",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Factory",
+          "kind": "class",
+          "signature": "class Factory",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Impl",
+          "kind": "class",
+          "signature": "class Impl",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderBuilder",
+          "kind": "class",
+          "signature": "class CharReaderBuilder",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "include/json/value.h",
+      "lines": 1191,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "ValueTest",
+          "kind": "class",
+          "signature": "class ValueTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Exception",
+          "kind": "class",
+          "signature": "class Exception",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "RuntimeError",
+          "kind": "class",
+          "signature": "class RuntimeError",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "LogicError",
+          "kind": "class",
+          "signature": "class LogicError",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StaticString",
+          "kind": "class",
+          "signature": "class StaticString",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Value",
+          "kind": "class",
+          "signature": "class Value",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CZString",
+          "kind": "class",
+          "signature": "class CZString",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StringStorage",
+          "kind": "class",
+          "signature": "class StringStorage",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Comments",
+          "kind": "class",
+          "signature": "class Comments",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "PathArgument",
+          "kind": "class",
+          "signature": "class PathArgument",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Path",
+          "kind": "class",
+          "signature": "class Path",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueIteratorBase",
+          "kind": "class",
+          "signature": "class ValueIteratorBase",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueConstIterator",
+          "kind": "class",
+          "signature": "class ValueConstIterator",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueIterator",
+          "kind": "class",
+          "signature": "class ValueIterator",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "MemberProxy",
+          "kind": "class",
+          "signature": "class MemberProxy",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ConstMemberProxy",
+          "kind": "class",
+          "signature": "class ConstMemberProxy",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueMembersIterator",
+          "kind": "class",
+          "signature": "class ValueMembersIterator",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueConstMembersIterator",
+          "kind": "class",
+          "signature": "class ValueConstMembersIterator",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueMembersView",
+          "kind": "class",
+          "signature": "class ValueMembersView",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ValueConstMembersView",
+          "kind": "class",
+          "signature": "class ValueConstMembersView",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "include/json/version.h",
+      "lines": 27,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "include/json/writer.h",
+      "lines": 368,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "Value",
+          "kind": "class",
+          "signature": "class Value",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StreamWriter",
+          "kind": "class",
+          "signature": "class StreamWriter",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Factory",
+          "kind": "class",
+          "signature": "class Factory",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StreamWriterBuilder",
+          "kind": "class",
+          "signature": "class StreamWriterBuilder",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Writer",
+          "kind": "class",
+          "signature": "class Writer",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "FastWriter",
+          "kind": "class",
+          "signature": "class FastWriter",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StyledWriter",
+          "kind": "class",
+          "signature": "class StyledWriter",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StyledStreamWriter",
+          "kind": "class",
+          "signature": "class StyledStreamWriter",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "src/jsontestrunner/main.cpp",
+      "lines": 346,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "Options",
+          "kind": "class",
+          "signature": "class Options",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "src/lib_json/json_reader.cpp",
+      "lines": 2028,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "OurFeatures",
+          "kind": "class",
+          "signature": "class OurFeatures",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "OurReader",
+          "kind": "class",
+          "signature": "class OurReader",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Token",
+          "kind": "class",
+          "signature": "class Token",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ErrorInfo",
+          "kind": "class",
+          "signature": "class ErrorInfo",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "OurCharReader",
+          "kind": "class",
+          "signature": "class OurCharReader",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "OurImpl",
+          "kind": "class",
+          "signature": "class OurImpl",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "src/lib_json/json_tool.h",
+      "lines": 138,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "lconv",
+          "kind": "class",
+          "signature": "class lconv",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "src/lib_json/json_value.cpp",
+      "lines": 1742,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "src/lib_json/json_valueiterator.inl",
+      "lines": 156,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "src/lib_json/json_writer.cpp",
+      "lines": 1201,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "CommentStyle",
+          "kind": "class",
+          "signature": "class CommentStyle",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "BuiltStyledStreamWriter",
+          "kind": "class",
+          "signature": "class BuiltStyledStreamWriter",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "src/test_lib_json/fuzz.cpp",
+      "lines": 54,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "src/test_lib_json/fuzz.h",
+      "lines": 14,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "src/test_lib_json/jsontest.cpp",
+      "lines": 430,
+      "imports": [],
+      "symbols": []
+    },
+    {
+      "rel_path": "src/test_lib_json/jsontest.h",
+      "lines": 292,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "Failure",
+          "kind": "class",
+          "signature": "class Failure",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "PredicateContext",
+          "kind": "class",
+          "signature": "class PredicateContext",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "TestResult",
+          "kind": "class",
+          "signature": "class TestResult",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "TestCase",
+          "kind": "class",
+          "signature": "class TestCase",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Runner",
+          "kind": "class",
+          "signature": "class Runner",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Test",
+          "kind": "class",
+          "signature": "class Test",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "Test",
+          "kind": "class",
+          "signature": "class Test",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "rel_path": "src/test_lib_json/main.cpp",
+      "lines": 4289,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "ValueTest",
+          "kind": "class",
+          "signature": "class ValueTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "IsCheck",
+          "kind": "class",
+          "signature": "class IsCheck",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "TestData",
+          "kind": "class",
+          "signature": "class TestData",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "FastWriterTest",
+          "kind": "class",
+          "signature": "class FastWriterTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StyledWriterTest",
+          "kind": "class",
+          "signature": "class StyledWriterTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StyledStreamWriterTest",
+          "kind": "class",
+          "signature": "class StyledStreamWriterTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "StreamWriterTest",
+          "kind": "class",
+          "signature": "class StreamWriterTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ReaderTest",
+          "kind": "class",
+          "signature": "class ReaderTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderTest",
+          "kind": "class",
+          "signature": "class CharReaderTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderStrictModeTest",
+          "kind": "class",
+          "signature": "class CharReaderStrictModeTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderFailIfExtraTest",
+          "kind": "class",
+          "signature": "class CharReaderFailIfExtraTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderAllowDropNullTest",
+          "kind": "class",
+          "signature": "class CharReaderAllowDropNullTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "TestSpec",
+          "kind": "class",
+          "signature": "class TestSpec",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderAllowNumericKeysTest",
+          "kind": "class",
+          "signature": "class CharReaderAllowNumericKeysTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderAllowSingleQuotesTest",
+          "kind": "class",
+          "signature": "class CharReaderAllowSingleQuotesTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderAllowZeroesTest",
+          "kind": "class",
+          "signature": "class CharReaderAllowZeroesTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "CharReaderAllowSpecialFloatsTest",
+          "kind": "class",
+          "signature": "class CharReaderAllowSpecialFloatsTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "TestData",
+          "kind": "class",
+          "signature": "class TestData",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "EscapeSequenceTest",
+          "kind": "class",
+          "signature": "class EscapeSequenceTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "BuilderTest",
+          "kind": "class",
+          "signature": "class BuilderTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "BomTest",
+          "kind": "class",
+          "signature": "class BomTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "IteratorTest",
+          "kind": "class",
+          "signature": "class IteratorTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "RValueTest",
+          "kind": "class",
+          "signature": "class RValueTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "FuzzTest",
+          "kind": "class",
+          "signature": "class FuzzTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "ParseWithStructuredErrorsTest",
+          "kind": "class",
+          "signature": "class ParseWithStructuredErrorsTest",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "MemberTemplateAs",
+          "kind": "class",
+          "signature": "class MemberTemplateAs",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "MemberTemplateIs",
+          "kind": "class",
+          "signature": "class MemberTemplateIs",
+          "docstring": "",
+          "line": 0
+        },
+        {
+          "name": "VersionTest",
+          "kind": "class",
+          "signature": "class VersionTest",
+          "docstring": "",
+          "line": 0
+        }
+      ]
+    }
+  ],
+  "existing_public_symbols": [
+    "include/json/forwards.h:StreamWriter",
+    "include/json/forwards.h:StreamWriterBuilder",
+    "include/json/forwards.h:Writer",
+    "include/json/forwards.h:FastWriter",
+    "include/json/forwards.h:StyledWriter",
+    "include/json/forwards.h:StyledStreamWriter",
+    "include/json/forwards.h:Reader",
+    "include/json/forwards.h:CharReader",
+    "include/json/forwards.h:CharReaderBuilder",
+    "include/json/forwards.h:Features",
+    "include/json/forwards.h:StaticString",
+    "include/json/forwards.h:Path",
+    "include/json/forwards.h:PathArgument",
+    "include/json/forwards.h:Value",
+    "include/json/forwards.h:ValueIteratorBase",
+    "include/json/forwards.h:ValueIterator",
+    "include/json/forwards.h:ValueConstIterator",
+    "include/json/forwards.h:ValueMembersView",
+    "include/json/forwards.h:ValueConstMembersView",
+    "include/json/json_features.h:Features",
+    "include/json/reader.h:Reader",
+    "include/json/reader.h:StructuredError",
+    "include/json/reader.h:Token",
+    "include/json/reader.h:ErrorInfo",
+    "include/json/reader.h:CharReader",
+    "include/json/reader.h:StructuredError",
+    "include/json/reader.h:Factory",
+    "include/json/reader.h:Impl",
+    "include/json/reader.h:CharReaderBuilder",
+    "include/json/value.h:ValueTest",
+    "include/json/value.h:Exception",
+    "include/json/value.h:RuntimeError",
+    "include/json/value.h:LogicError",
+    "include/json/value.h:StaticString",
+    "include/json/value.h:Value",
+    "include/json/value.h:CZString",
+    "include/json/value.h:StringStorage",
+    "include/json/value.h:Comments",
+    "include/json/value.h:PathArgument",
+    "include/json/value.h:Path",
+    "include/json/value.h:ValueIteratorBase",
+    "include/json/value.h:ValueConstIterator",
+    "include/json/value.h:ValueIterator",
+    "include/json/value.h:MemberProxy",
+    "include/json/value.h:ConstMemberProxy",
+    "include/json/value.h:ValueMembersIterator",
+    "include/json/value.h:ValueConstMembersIterator",
+    "include/json/value.h:ValueMembersView",
+    "include/json/value.h:ValueConstMembersView",
+    "include/json/writer.h:Value",
+    "include/json/writer.h:StreamWriter",
+    "include/json/writer.h:Factory",
+    "include/json/writer.h:StreamWriterBuilder",
+    "include/json/writer.h:Writer",
+    "include/json/writer.h:FastWriter",
+    "include/json/writer.h:StyledWriter",
+    "include/json/writer.h:StyledStreamWriter",
+    "src/jsontestrunner/main.cpp:Options",
+    "src/lib_json/json_reader.cpp:OurFeatures",
+    "src/lib_json/json_reader.cpp:OurReader",
+    "src/lib_json/json_reader.cpp:Token",
+    "src/lib_json/json_reader.cpp:ErrorInfo",
+    "src/lib_json/json_reader.cpp:OurCharReader",
+    "src/lib_json/json_reader.cpp:OurImpl",
+    "src/lib_json/json_tool.h:lconv",
+    "src/lib_json/json_writer.cpp:CommentStyle",
+    "src/lib_json/json_writer.cpp:BuiltStyledStreamWriter",
+    "src/test_lib_json/jsontest.h:Failure",
+    "src/test_lib_json/jsontest.h:PredicateContext",
+    "src/test_lib_json/jsontest.h:TestResult",
+    "src/test_lib_json/jsontest.h:TestCase",
+    "src/test_lib_json/jsontest.h:Runner",
+    "src/test_lib_json/jsontest.h:Test",
+    "src/test_lib_json/jsontest.h:Test",
+    "src/test_lib_json/main.cpp:ValueTest",
+    "src/test_lib_json/main.cpp:IsCheck",
+    "src/test_lib_json/main.cpp:TestData",
+    "src/test_lib_json/main.cpp:FastWriterTest",
+    "src/test_lib_json/main.cpp:StyledWriterTest",
+    "src/test_lib_json/main.cpp:StyledStreamWriterTest",
+    "src/test_lib_json/main.cpp:StreamWriterTest",
+    "src/test_lib_json/main.cpp:ReaderTest",
+    "src/test_lib_json/main.cpp:CharReaderTest",
+    "src/test_lib_json/main.cpp:CharReaderStrictModeTest",
+    "src/test_lib_json/main.cpp:CharReaderFailIfExtraTest",
+    "src/test_lib_json/main.cpp:CharReaderAllowDropNullTest",
+    "src/test_lib_json/main.cpp:TestSpec",
+    "src/test_lib_json/main.cpp:CharReaderAllowNumericKeysTest",
+    "src/test_lib_json/main.cpp:CharReaderAllowSingleQuotesTest",
+    "src/test_lib_json/main.cpp:CharReaderAllowZeroesTest",
+    "src/test_lib_json/main.cpp:CharReaderAllowSpecialFloatsTest",
+    "src/test_lib_json/main.cpp:TestData",
+    "src/test_lib_json/main.cpp:EscapeSequenceTest",
+    "src/test_lib_json/main.cpp:BuilderTest",
+    "src/test_lib_json/main.cpp:BomTest",
+    "src/test_lib_json/main.cpp:IteratorTest",
+    "src/test_lib_json/main.cpp:RValueTest",
+    "src/test_lib_json/main.cpp:FuzzTest",
+    "src/test_lib_json/main.cpp:ParseWithStructuredErrorsTest",
+    "src/test_lib_json/main.cpp:MemberTemplateAs",
+    "src/test_lib_json/main.cpp:MemberTemplateIs",
+    "src/test_lib_json/main.cpp:VersionTest"
+  ],
+  "baseline_test_files": [
+    "src/jsontestrunner/main.cpp",
+    "src/test_lib_json/fuzz.cpp",
+    "src/test_lib_json/jsontest.cpp",
+    "src/test_lib_json/main.cpp",
+    "test/cleantests.py",
+    "test/generate_expected.py",
+    "test/pyjsontestrunner.py",
+    "test/runjsontests.py",
+    "test/rununittests.py"
+  ],
+  "baseline_test_node_ids": [
+    "jsoncpp_test"
+  ],
+  "baseline_passed": true,
+  "analyzed_at": "2026-11-26T16:30:39.164879+00:00"
+}

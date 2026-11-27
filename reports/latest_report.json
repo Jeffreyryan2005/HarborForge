@@ -1,0 +1,684 @@
+{
+  "run_id": "validated-final",
+  "repo_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "language": "python",
+  "tasks_requested": 5,
+  "tasks_generated": 5,
+  "tasks_validated": 5,
+  "pairwise_diversity_score": 0.9968,
+  "task_reports": [
+    {
+      "task_id": "command-execution-timing-lifecycle-hooks",
+      "task_dir": "C:\\Users\\user\\Desktop\\Innodata\\generated_tasks\\command-execution-timing-lifecycle-hooks",
+      "dimension": "runtime_context_and_lifecycle_hooks",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "static_audit": {
+        "harbor_lint_passed": true,
+        "harbor_lint_findings": [],
+        "canary_present": true,
+        "base_commit_valid": true,
+        "instruction_leak_free": true,
+        "leak_findings": [],
+        "patch_touches_only_src": true,
+        "is_feature_not_bugfix": true,
+        "passed": true
+      },
+      "nop_run": {
+        "agent": "nop",
+        "reward": 0.0,
+        "trial_dir": "jobs\\command-execution-timing-lifecycle-hooks\\nop\\2026-11-27__13-02-43\\command-execution-timing-lifecyc__g5xyudu",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 0.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 0,
+          "fail_to_pass_failed": [
+            {
+              "id": "tests/test_command_execution_timing_lifecycle_hooks.py::test_add_timing_hook_basic",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_command_execution_timing_lifecycle_hooks.py::test_multiple_timing_hooks_order",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_command_execution_timing_lifecycle_hooks.py::test_timing_hook_exception_suppression",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_command_execution_timing_lifecycle_hooks.py::test_timing_hook_execution_during_command_invoke",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_command_execution_timing_lifecycle_hooks.py::test_timing_hook_on_aborted_command",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_command_execution_timing_lifecycle_hooks.py::test_timing_hook_parent_context_propagation",
+              "statuses": [
+                "failed"
+              ]
+            }
+          ],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "oracle_run": {
+        "agent": "oracle",
+        "reward": 1.0,
+        "trial_dir": "jobs\\command-execution-timing-lifecycle-hooks\\oracle\\2026-11-27__15-43-03\\command-execution-timing-lifecyc__dHfViFE",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 1.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 6,
+          "fail_to_pass_failed": [],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "mutation_report": {
+        "task_id": "command-execution-timing-lifecycle-hooks",
+        "total_mutants": 3,
+        "killed_mutants": 3,
+        "kill_rate": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "mutant-noop-revert",
+            "strategy": "full_revert",
+            "description": "Reverts all reference patch changes back to unmodified baseline.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-flip-cond-core",
+            "strategy": "condition_inversion",
+            "description": "Inverts a comparison operator inside modified logic of src/click/core.py.",
+            "reward": 0.666667,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-revert-hook-Context___init__",
+            "strategy": "partial_hook_revert",
+            "description": "Reverts modified method Context.__init__ in src/click/core.py back to baseline.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          }
+        ]
+      },
+      "spec_audit": {
+        "task_id": "command-execution-timing-lifecycle-hooks",
+        "reward_hacking_check": "PASS",
+        "task_specification_check": "PASS",
+        "ambiguity_notes": [],
+        "blind_solver_attempted": false,
+        "blind_solver_reward": null
+      },
+      "valid_matrix": true,
+      "validated_at": "2026-11-27T10:29:35.484382+00:00"
+    },
+    {
+      "task_id": "custom-numeric-unit-type-coercion",
+      "task_dir": "C:\\Users\\user\\Desktop\\Innodata\\generated_tasks\\custom-numeric-unit-type-coercion",
+      "dimension": "type_system_and_coercion",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "static_audit": {
+        "harbor_lint_passed": true,
+        "harbor_lint_findings": [],
+        "canary_present": true,
+        "base_commit_valid": true,
+        "instruction_leak_free": true,
+        "leak_findings": [],
+        "patch_touches_only_src": true,
+        "is_feature_not_bugfix": true,
+        "passed": true
+      },
+      "nop_run": {
+        "agent": "nop",
+        "reward": 0.0,
+        "trial_dir": "jobs\\custom-numeric-unit-type-coercion\\nop\\2026-11-27__15-42-55\\custom-numeric-unit-type-coercio__ySc3s6X",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 0.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 0,
+          "fail_to_pass_failed": [
+            {
+              "id": "tests/test_custom_numeric_unit_type_coercion.py::test_datasize_basic_and_decimal_units",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_custom_numeric_unit_type_coercion.py::test_datasize_binary_units_and_case_insensitivity",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_custom_numeric_unit_type_coercion.py::test_datasize_invalid_inputs_raise_bad_parameter",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_custom_numeric_unit_type_coercion.py::test_duration_basic_and_time_units",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_custom_numeric_unit_type_coercion.py::test_duration_invalid_inputs_raise_bad_parameter",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_custom_numeric_unit_type_coercion.py::test_duration_numeric_passthrough_and_case_insensitivity",
+              "statuses": [
+                "failed"
+              ]
+            }
+          ],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "oracle_run": {
+        "agent": "oracle",
+        "reward": 1.0,
+        "trial_dir": "jobs\\custom-numeric-unit-type-coercion\\oracle\\2026-11-27__15-42-58\\custom-numeric-unit-type-coercio__EKTuqcg",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 1.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 6,
+          "fail_to_pass_failed": [],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "mutation_report": {
+        "task_id": "custom-numeric-unit-type-coercion",
+        "total_mutants": 3,
+        "killed_mutants": 3,
+        "kill_rate": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "mutant-noop-revert",
+            "strategy": "full_revert",
+            "description": "Reverts all reference patch changes back to unmodified baseline.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-partial-file",
+            "strategy": "partial_patch",
+            "description": "Drops implementation changes in src/click/types.py.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-flip-cond-types",
+            "strategy": "condition_inversion",
+            "description": "Inverts a comparison operator inside modified logic of src/click/types.py.",
+            "reward": 0.5,
+            "killed": true,
+            "error": null
+          }
+        ]
+      },
+      "spec_audit": {
+        "task_id": "custom-numeric-unit-type-coercion",
+        "reward_hacking_check": "PASS",
+        "task_specification_check": "PASS",
+        "ambiguity_notes": [],
+        "blind_solver_attempted": false,
+        "blind_solver_reward": null
+      },
+      "valid_matrix": true,
+      "validated_at": "2026-11-27T10:29:35.671441+00:00"
+    },
+    {
+      "task_id": "json-schema-help-formatter",
+      "task_dir": "C:\\Users\\user\\Desktop\\Innodata\\generated_tasks\\json-schema-help-formatter",
+      "dimension": "formatting_and_structured_introspection",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "static_audit": {
+        "harbor_lint_passed": true,
+        "harbor_lint_findings": [],
+        "canary_present": true,
+        "base_commit_valid": true,
+        "instruction_leak_free": true,
+        "leak_findings": [],
+        "patch_touches_only_src": true,
+        "is_feature_not_bugfix": true,
+        "passed": true
+      },
+      "nop_run": {
+        "agent": "nop",
+        "reward": 0.0,
+        "trial_dir": "jobs\\json-schema-help-formatter\\nop\\2026-11-27__13-02-40\\json-schema-help-formatter__HmG6QCi",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 0.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 0,
+          "fail_to_pass_failed": [
+            {
+              "id": "tests/test_json_schema_help_formatter.py::test_write_json_schema_basic",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_json_schema_help_formatter.py::test_write_json_schema_invalid_input_raises_error",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_json_schema_help_formatter.py::test_write_json_schema_nested_commands",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_json_schema_help_formatter.py::test_write_json_schema_non_serializable_types",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_json_schema_help_formatter.py::test_write_json_schema_parameter_structure",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_json_schema_help_formatter.py::test_write_json_schema_preserves_existing_buffer",
+              "statuses": [
+                "failed"
+              ]
+            }
+          ],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "oracle_run": {
+        "agent": "oracle",
+        "reward": 1.0,
+        "trial_dir": "jobs\\json-schema-help-formatter\\oracle\\2026-11-27__15-43-09\\json-schema-help-formatter__8p5nPYk",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 1.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 6,
+          "fail_to_pass_failed": [],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "mutation_report": {
+        "task_id": "json-schema-help-formatter",
+        "total_mutants": 3,
+        "killed_mutants": 3,
+        "kill_rate": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "mutant-noop-revert",
+            "strategy": "full_revert",
+            "description": "Reverts all reference patch changes back to unmodified baseline.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-drop-raise-formatting",
+            "strategy": "error_check_removal",
+            "description": "Replaces an error raise with pass inside modified logic of src/click/formatting.py.",
+            "reward": 0.833333,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-truncated-formatting",
+            "strategy": "partial_truncation",
+            "description": "Truncates second half of added implementation in src/click/formatting.py.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          }
+        ]
+      },
+      "spec_audit": {
+        "task_id": "json-schema-help-formatter",
+        "reward_hacking_check": "PASS",
+        "task_specification_check": "PASS",
+        "ambiguity_notes": [],
+        "blind_solver_attempted": false,
+        "blind_solver_reward": null
+      },
+      "valid_matrix": true,
+      "validated_at": "2026-11-27T10:29:35.906065+00:00"
+    },
+    {
+      "task_id": "option-alias-prefix-normalizer",
+      "task_dir": "C:\\Users\\user\\Desktop\\Innodata\\generated_tasks\\option-alias-prefix-normalizer",
+      "dimension": "parameter_constraints_and_validation",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "static_audit": {
+        "harbor_lint_passed": true,
+        "harbor_lint_findings": [],
+        "canary_present": true,
+        "base_commit_valid": true,
+        "instruction_leak_free": true,
+        "leak_findings": [],
+        "patch_touches_only_src": true,
+        "is_feature_not_bugfix": true,
+        "passed": true
+      },
+      "nop_run": {
+        "agent": "nop",
+        "reward": 0.0,
+        "trial_dir": "jobs\\option-alias-prefix-normalizer\\nop\\2026-11-27__13-02-45\\option-alias-prefix-normalizer__yeUn2kQ",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 0.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 0,
+          "fail_to_pass_failed": [
+            {
+              "id": "tests/test_option_alias_prefix_normalizer.py::test_add_alias_empty_raises_value_error",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_option_alias_prefix_normalizer.py::test_add_alias_unknown_canonical_raises_value_error",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_option_alias_prefix_normalizer.py::test_normalize_alias_ambiguous_prefix_raises_bad_option_usage",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_option_alias_prefix_normalizer.py::test_normalize_alias_exact_match",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_option_alias_prefix_normalizer.py::test_normalize_alias_unique_prefix",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_option_alias_prefix_normalizer.py::test_parser_parses_alias_successfully",
+              "statuses": [
+                "failed"
+              ]
+            }
+          ],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "oracle_run": {
+        "agent": "oracle",
+        "reward": 1.0,
+        "trial_dir": "jobs\\option-alias-prefix-normalizer\\oracle\\2026-11-27__15-43-21\\option-alias-prefix-normalizer__a6wkFir",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 1.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 6,
+          "fail_to_pass_failed": [],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "mutation_report": {
+        "task_id": "option-alias-prefix-normalizer",
+        "total_mutants": 3,
+        "killed_mutants": 3,
+        "kill_rate": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "mutant-noop-revert",
+            "strategy": "full_revert",
+            "description": "Reverts all reference patch changes back to unmodified baseline.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-flip-cond-parser",
+            "strategy": "condition_inversion",
+            "description": "Inverts a comparison operator inside modified logic of src/click/parser.py.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-drop-raise-parser",
+            "strategy": "error_check_removal",
+            "description": "Replaces an error raise with pass inside modified logic of src/click/parser.py.",
+            "reward": 0.833333,
+            "killed": true,
+            "error": null
+          }
+        ]
+      },
+      "spec_audit": {
+        "task_id": "option-alias-prefix-normalizer",
+        "reward_hacking_check": "PASS",
+        "task_specification_check": "PASS",
+        "ambiguity_notes": [],
+        "blind_solver_attempted": false,
+        "blind_solver_reward": null
+      },
+      "valid_matrix": true,
+      "validated_at": "2026-11-27T10:29:36.125631+00:00"
+    },
+    {
+      "task_id": "structured-exception-diagnostics",
+      "task_dir": "C:\\Users\\user\\Desktop\\Innodata\\generated_tasks\\structured-exception-diagnostics",
+      "dimension": "structured_error_diagnostics",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "static_audit": {
+        "harbor_lint_passed": true,
+        "harbor_lint_findings": [],
+        "canary_present": true,
+        "base_commit_valid": true,
+        "instruction_leak_free": true,
+        "leak_findings": [],
+        "patch_touches_only_src": true,
+        "is_feature_not_bugfix": true,
+        "passed": true
+      },
+      "nop_run": {
+        "agent": "nop",
+        "reward": 0.0,
+        "trial_dir": "jobs\\structured-exception-diagnostics\\nop\\2026-11-27__13-02-41\\structured-exception-diagnostics__qebCs8u",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 0.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 0,
+          "fail_to_pass_failed": [
+            {
+              "id": "tests/test_structured_exception_diagnostics.py::test_bad_parameter_to_dict",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_structured_exception_diagnostics.py::test_base_exception_to_dict",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_structured_exception_diagnostics.py::test_exception_hierarchy_codes",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_structured_exception_diagnostics.py::test_missing_parameter_to_dict",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_structured_exception_diagnostics.py::test_no_such_option_to_dict",
+              "statuses": [
+                "failed"
+              ]
+            },
+            {
+              "id": "tests/test_structured_exception_diagnostics.py::test_to_dict_handles_none_params",
+              "statuses": [
+                "failed"
+              ]
+            }
+          ],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "oracle_run": {
+        "agent": "oracle",
+        "reward": 1.0,
+        "trial_dir": "jobs\\structured-exception-diagnostics\\oracle\\2026-11-27__15-43-17\\structured-exception-diagnostics__6eHk47f",
+        "stdout_tail": "",
+        "error": null,
+        "duration_sec": 0.0,
+        "details": {
+          "reward": 1.0,
+          "fail_to_pass_total": 6,
+          "fail_to_pass_passed": 6,
+          "fail_to_pass_failed": [],
+          "pass_to_pass_total": 562,
+          "pass_to_pass_passed": 562,
+          "pass_to_pass_failed": [],
+          "extra_regression_failures": [],
+          "observed_tests": 2465
+        }
+      },
+      "mutation_report": {
+        "task_id": "structured-exception-diagnostics",
+        "total_mutants": 3,
+        "killed_mutants": 3,
+        "kill_rate": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "mutant-noop-revert",
+            "strategy": "full_revert",
+            "description": "Reverts all reference patch changes back to unmodified baseline.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-flip-cond-exceptions",
+            "strategy": "condition_inversion",
+            "description": "Inverts a comparison operator inside modified logic of src/click/exceptions.py.",
+            "reward": 0.5,
+            "killed": true,
+            "error": null
+          },
+          {
+            "mutant_id": "mutant-truncated-exceptions",
+            "strategy": "partial_truncation",
+            "description": "Truncates second half of added implementation in src/click/exceptions.py.",
+            "reward": 0.0,
+            "killed": true,
+            "error": null
+          }
+        ]
+      },
+      "spec_audit": {
+        "task_id": "structured-exception-diagnostics",
+        "reward_hacking_check": "PASS",
+        "task_specification_check": "PASS",
+        "ambiguity_notes": [],
+        "blind_solver_attempted": false,
+        "blind_solver_reward": null
+      },
+      "valid_matrix": true,
+      "validated_at": "2026-11-27T10:29:36.355834+00:00"
+    }
+  ],
+  "output_dir": "C:\\Users\\user\\Desktop\\Innodata\\generated_tasks",
+  "created_at": "2026-11-27T10:29:36.361841+00:00"
+}

@@ -1,0 +1,195 @@
+{
+  "models_evaluated": [
+    "gemini:gemini-3.5-flash-lite",
+    "gemini:gemini-3.1-flash-lite",
+    "gemini:gemini-flash-lite-latest"
+  ],
+  "outcomes": [
+    {
+      "task_id": "command-execution-timing-lifecycle-hooks",
+      "model_id": "gemini:gemini-3.5-flash-lite",
+      "patch_applied": true,
+      "reward": 1.0,
+      "fail_to_pass_passed": 6,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 35.54,
+      "error": null
+    },
+    {
+      "task_id": "custom-numeric-unit-type-coercion",
+      "model_id": "gemini:gemini-3.5-flash-lite",
+      "patch_applied": true,
+      "reward": 1.0,
+      "fail_to_pass_passed": 6,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 28.77,
+      "error": null
+    },
+    {
+      "task_id": "json-schema-help-formatter",
+      "model_id": "gemini:gemini-3.5-flash-lite",
+      "patch_applied": true,
+      "reward": 1.0,
+      "fail_to_pass_passed": 6,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 30.81,
+      "error": null
+    },
+    {
+      "task_id": "option-alias-prefix-normalizer",
+      "model_id": "gemini:gemini-3.5-flash-lite",
+      "patch_applied": false,
+      "reward": 0.833333,
+      "fail_to_pass_passed": 5,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 29.59,
+      "error": "Hunk #3 in src/click/parser.py did not match verbatim: '    def _match_long_opt(\\n        self,\\n        opt: str,\\n        explicit_value: str | None,\\n       '"
+    },
+    {
+      "task_id": "structured-exception-diagnostics",
+      "model_id": "gemini:gemini-3.5-flash-lite",
+      "patch_applied": true,
+      "reward": 0.833333,
+      "fail_to_pass_passed": 5,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 32.61,
+      "error": null
+    },
+    {
+      "task_id": "command-execution-timing-lifecycle-hooks",
+      "model_id": "gemini:gemini-3.1-flash-lite",
+      "patch_applied": true,
+      "reward": 1.0,
+      "fail_to_pass_passed": 6,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 24.22,
+      "error": null
+    },
+    {
+      "task_id": "custom-numeric-unit-type-coercion",
+      "model_id": "gemini:gemini-3.1-flash-lite",
+      "patch_applied": true,
+      "reward": 1.0,
+      "fail_to_pass_passed": 6,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 24.5,
+      "error": null
+    },
+    {
+      "task_id": "json-schema-help-formatter",
+      "model_id": "gemini:gemini-3.1-flash-lite",
+      "patch_applied": true,
+      "reward": 0.833333,
+      "fail_to_pass_passed": 5,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 94.29,
+      "error": null
+    },
+    {
+      "task_id": "option-alias-prefix-normalizer",
+      "model_id": "gemini:gemini-3.1-flash-lite",
+      "patch_applied": true,
+      "reward": 0.833333,
+      "fail_to_pass_passed": 5,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 57.36,
+      "error": null
+    },
+    {
+      "task_id": "structured-exception-diagnostics",
+      "model_id": "gemini:gemini-3.1-flash-lite",
+      "patch_applied": true,
+      "reward": 1.0,
+      "fail_to_pass_passed": 6,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 67.83,
+      "error": null
+    },
+    {
+      "task_id": "command-execution-timing-lifecycle-hooks",
+      "model_id": "gemini:gemini-flash-lite-latest",
+      "patch_applied": true,
+      "reward": 1.0,
+      "fail_to_pass_passed": 6,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 34.36,
+      "error": null
+    },
+    {
+      "task_id": "custom-numeric-unit-type-coercion",
+      "model_id": "gemini:gemini-flash-lite-latest",
+      "patch_applied": false,
+      "reward": 0.0,
+      "fail_to_pass_passed": 0,
+      "fail_to_pass_total": 0,
+      "pass_to_pass_passed": 0,
+      "pass_to_pass_total": 0,
+      "duration_sec": 34.43,
+      "error": "LLM solver error: gemini API error (503): {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "task_id": "json-schema-help-formatter",
+      "model_id": "gemini:gemini-flash-lite-latest",
+      "patch_applied": true,
+      "reward": 0.833333,
+      "fail_to_pass_passed": 5,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 26.96,
+      "error": null
+    },
+    {
+      "task_id": "option-alias-prefix-normalizer",
+      "model_id": "gemini:gemini-flash-lite-latest",
+      "patch_applied": false,
+      "reward": 0.0,
+      "fail_to_pass_passed": 0,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 0,
+      "pass_to_pass_total": 562,
+      "duration_sec": 8.87,
+      "error": "Hunk #4 in src/click/parser.py did not match verbatim: '    def _match_long_opt(\\n        self, opt: str, explicit_value: str | None, state: _ParsingState\\n  '"
+    },
+    {
+      "task_id": "structured-exception-diagnostics",
+      "model_id": "gemini:gemini-flash-lite-latest",
+      "patch_applied": false,
+      "reward": 0.0,
+      "fail_to_pass_passed": 0,
+      "fail_to_pass_total": 6,
+      "pass_to_pass_passed": 562,
+      "pass_to_pass_total": 562,
+      "duration_sec": 40.42,
+      "error": "Hunk #4 in src/click/exceptions.py did not match verbatim: 'class BadParameter(UsageError):\\n    \"\"\"An exception that formats out a standardized error message fo'; Hunk #5 in src/click/exceptions.py did not match verbatim: 'class BadParameter(UsageError):\\n    \"\"\"\\n\\n    param: Parameter | None\\n    param_hint: cabc.Sequence[s'; Hunk #8 in src/click/exceptions.py did not match verbatim: 'class MissingParameter(BadParameter):\\n\\n    param_type: t.Final[str | None]'; Hunk #10 in src/click/exceptions.py did not match verbatim: 'class NoSuchOption(UsageError):\\n\\n    option_name: t.Final[str]'; Hunk #13 in src/click/exceptions.py did not match verbatim: 'class NoSuchCommand(UsageError):\\n\\n    command_name: t.Final[str]'"
+    }
+  ],
+  "mean_reward_by_model": {
+    "gemini:gemini-3.5-flash-lite": 0.9333,
+    "gemini:gemini-3.1-flash-lite": 0.9333,
+    "gemini:gemini-flash-lite-latest": 0.3667
+  },
+  "created_at": "2026-11-27T10:35:50.114390+00:00"
+}

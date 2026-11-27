@@ -1,0 +1,84 @@
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..aa7bcb6 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -259,9 +259,49 @@ class _OptionParser:
+ 
+         self._short_opt: dict[str, _Option] = {}
+         self._long_opt: dict[str, _Option] = {}
++        self._aliases: dict[str, str] = {}
+         self._opt_prefixes = {"-", "--"}
+         self._args: list[_Argument] = []
+ 
++    def add_alias(self, alias: str, canonical: str) -> None:
++        """Registers an alias for a canonical option."""
++        if not alias:
++            raise ValueError(_("Invalid alias (empty)"))
++        alias = _normalize_opt(alias, self.ctx)
++        canonical = _normalize_opt(canonical, self.ctx)
++        if canonical not in self._long_opt and canonical not in self._short_opt:
++            raise ValueError(
++                _("Cannot add alias for unknown canonical option {option}").format(
++                    option=canonical
++                )
++            )
++        if alias == canonical:
++            return
++        self._aliases[alias] = canonical
++
++    def _normalize_alias(self, opt: str) -> str:
++        if opt in self._aliases:
++            return self._aliases[opt]
++        
++        matches = [
++            canonical
++            for alias, canonical in self._aliases.items()
++            if alias.startswith(opt)
++        ]
++        if len(matches) == 1:
++            return matches[0]
++        elif len(matches) > 1:
++            raise BadOptionUsage(
++                opt,
++                _(
++                    "Option {name!r} is ambiguous: {choices}"
++                ).format(
++                    name=opt,
++                    choices=", ".join(sorted(set(matches))),
++                ),
++            )
++        return opt
++
+     def add_option(
+         self,
+         obj: CoreOption,
+@@ -363,8 +403,9 @@ class _OptionParser:
+     def _match_long_opt(
+         self, opt: str, explicit_value: str | None, state: _ParsingState
+     ) -> None:
++        opt = self._normalize_alias(opt)
+         if opt not in self._long_opt:
+-            raise NoSuchOption(opt, possibilities=self._long_opt, ctx=self.ctx)
++            raise NoSuchOption(opt, possibilities=list(self._long_opt) + list(self._aliases), ctx=self.ctx)
+ 
+         option = self._long_opt[opt]
+         if option.takes_value:
+@@ -435,7 +476,7 @@ class _OptionParser:
+         value: str | cabc.Sequence[str] | T_UNSET | T_FLAG_NEEDS_VALUE
+ 
+         if len(state.rargs) < nargs:
+-            if option.obj._flag_needs_value:
++            if option.obj is not None and getattr(option.obj, "_flag_needs_value", False):
+                 # Option allows omitting the value.
+                 value = FLAG_NEEDS_VALUE
+             else:
+@@ -451,7 +492,8 @@ class _OptionParser:
+             next_rarg = state.rargs[0]
+ 
+             if (
+-                option.obj._flag_needs_value
++                option.obj is not None
++                and getattr(option.obj, "_flag_needs_value", False)
+                 and isinstance(next_rarg, str)
+                 and next_rarg[:1] in self._opt_prefixes
+                 and len(next_rarg) > 1

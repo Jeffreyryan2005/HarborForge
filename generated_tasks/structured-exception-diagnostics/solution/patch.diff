@@ -1,0 +1,132 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..e9a9d1d 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -37,6 +37,7 @@ class ClickException(Exception):
+ 
+     #: The exit code for this exception.
+     exit_code: t.ClassVar[int] = 1
++    error_code: t.ClassVar[str | None] = None
+ 
+     show_color: t.Final[bool | None]
+     message: t.Final[str]
+@@ -51,6 +52,13 @@ class ClickException(Exception):
+     def format_message(self) -> str:
+         return self.message
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        return {
++            "code": self.error_code,
++            "message": self.format_message(),
++            "params": [],
++        }
++
+     def __str__(self) -> str:
+         return self.message
+ 
+@@ -75,6 +83,7 @@ class UsageError(ClickException):
+     """
+ 
+     exit_code: t.ClassVar[int] = 2
++    error_code: t.ClassVar[str] = "usage_error"
+ 
+     ctx: Context | None
+     cmd: t.Final[Command | None]
+@@ -143,6 +152,8 @@ class BadParameter(UsageError):
+         self.param = param
+         self.param_hint = param_hint
+ 
++    error_code: t.ClassVar[str] = "bad_parameter"
++
+     def format_message(self) -> str:
+         if self.param_hint is not None:
+             param_hint = self.param_hint
+@@ -155,6 +166,13 @@ class BadParameter(UsageError):
+             param_hint=_join_param_hints(param_hint), message=self.message
+         )
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        data = super().to_dict()
++        data["code"] = self.error_code
++        if self.param is not None and self.param.name:
++            data["params"] = [self.param.name]
++        return data
++
+ 
+ class MissingParameter(BadParameter):
+     """Raised if click required an option or argument but it was not
+@@ -168,6 +186,7 @@ class MissingParameter(BadParameter):
+                        ``'option'`` or ``'argument'``.
+     """
+ 
++    error_code: t.ClassVar[str] = "missing_parameter"
+     param_type: t.Final[str | None]
+ 
+     def __init__(
+@@ -235,6 +254,7 @@ class NoSuchOption(UsageError):
+     .. versionadded:: 4.0
+     """
+ 
++    error_code: t.ClassVar[str] = "no_such_option"
+     option_name: t.Final[str]
+     possibilities: t.Final[list[str] | None]
+ 
+@@ -271,6 +291,7 @@ class NoSuchCommand(UsageError):
+     .. versionadded:: 8.4.0
+     """
+ 
++    error_code: t.ClassVar[str] = "no_such_command"
+     command_name: t.Final[str]
+     possibilities: t.Final[list[str] | None]
+ 
+@@ -311,6 +332,7 @@ class BadOptionUsage(UsageError):
+     :param option_name: the name of the option being used incorrectly.
+     """
+ 
++    error_code: t.ClassVar[str] = "bad_option_usage"
+     option_name: t.Final[str]
+ 
+     def __init__(
+@@ -328,8 +350,11 @@ class BadArgumentUsage(UsageError):
+     .. versionadded:: 6.0
+     """
+ 
++    error_code: t.ClassVar[str] = "bad_argument_usage"
++
+ 
+ class NoArgsIsHelpError(UsageError):
++    error_code: t.ClassVar[str] = "no_args_is_help"
+     ctx: Context
+ 
+     def __init__(self, ctx: Context) -> None:
+@@ -342,6 +367,7 @@ class NoArgsIsHelpError(UsageError):
+ class FileError(ClickException):
+     """Raised if a file cannot be opened."""
+ 
++    error_code: t.ClassVar[str] = "file_error"
+     ui_filename: t.Final[str]
+     filename: t.Final[str]
+ 
+@@ -361,6 +387,10 @@ class FileError(ClickException):
+ 
+ class Abort(RuntimeError):
+     """An internal signalling exception that signals Click to abort."""
++    error_code: t.ClassVar[str] = "abort"
++
++    def to_dict(self) -> dict[str, t.Any]:
++        return {"code": self.error_code, "message": "Aborted!", "params": []}
+ 
+ 
+ class Exit(RuntimeError):
+@@ -372,7 +402,11 @@ class Exit(RuntimeError):
+ 
+     __slots__ = ("exit_code",)
+ 
++    error_code: t.ClassVar[str] = "exit"
+     exit_code: t.Final[int]
+ 
+     def __init__(self, code: int = 0) -> None:
+         self.exit_code = code
++
++    def to_dict(self) -> dict[str, t.Any]:
++        return {"code": self.error_code, "message": str(self.exit_code), "params": []}
