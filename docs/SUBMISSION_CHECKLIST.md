@@ -1,46 +1,44 @@
-# Innodata AI Hackathon — Hack2Skill Submission Guide & Ready-to-Paste Copy
+# Innodata AI Hackathon — Submission Reference (Team TwinTech)
 
-> **Team TwinTech** | **Jeffrey Ryan** & **Imaya Thillai S** (`imayathillai20@gmail.com`)  
-> **Challenge Track**: Coding Task Factory (`Harbor v0.25.x`)
+Team: **Team TwinTech** | Members: **Jeffrey Ryan** & **Imaya Thillai S** (`imayathillai20@gmail.com`)  
+Track: **Coding Task Factory** (`Harbor v0.25.x`)
 
 ---
 
-## 1. Exact Hack2Skill Form Field Values
+## Hack2Skill Submission Form Copy
 
-### Challenge Selection
-- **Coding Task Factory**
+### Challenge
+`Coding Task Factory`
 
-### Prototype Brief *(882 / 1024 characters)*
+### Prototype Brief *(under 1,024-char limit)*
 ```text
-HarborForge is an automated, mutation-tested Coding Task Factory built on Harbor v0.25.x (Team TwinTech). Given any pinned baseline commit of pallets/click, colinhacks/zod, or open-source-parsers/jsoncpp, it runs a 4-stage pipeline: (1) AST Repo Cartographer indexes source symbols and baseline pass_to_pass tests; (2) Orthogonal Variation Engine enforces distinct architectural dimensions (pairwise diversity 0.9968) and blocks bugfix framing or upstream symbol duplication; (3) Role-separated LLM synthesis (Spec Author, Implementer, Test Author, Worktree Repair Loop) builds leak-free tasks; (4) Quadruple-Gate Docker validation verifies harbor lint PASS, nop=0.0 (562/562 P2P), oracle=1.0 (6/6 F2P, 562/562 P2P), 15/15 AST/patch mutants killed (100%), 5/5 blind LLM Spec Audits PASS, and blind multi-model benchmarking (93.33% vs 36.67%) plus a FastAPI Inspector UI.
+HarborForge is an automated coding task factory built on Harbor v0.25.x for Team TwinTech. Starting from a clean 40-character baseline commit of pallets/click, colinhacks/zod, or open-source-parsers/jsoncpp, it maps source AST symbols and baseline test node IDs, plans 5 orthogonal feature tasks across distinct modules (pairwise diversity 0.9968) while blocking bug fixes and upstream symbol collisions, and synthesizes instruction.md, surgical reference patches, and isolated verification suites using role-separated prompts and temporary git worktree preflight repairs. Every package is verified in Docker via harbor lint (5/5 pass), nop (0.0 across 562 baseline tests), oracle (1.0 with 6/6 feature tests passing and zero regressions), AST/patch mutation testing (15/15 mutants killed, 100%), LLM spec audits (5/5 pass), and blind multi-model benchmarking (93.33% vs 36.67%), inspectable through a CLI and FastAPI dashboard.
 ```
 
-### Technology Stack being used *(482 / 1024 characters)*
+### Technology Stack Being Used *(under 1,024-char limit)*
 ```text
-Python 3.12/3.13, Harbor v0.25.x (harbor==0.25.*), Docker Desktop (SHA-256 pinned python:3.12.8-slim-bookworm Linux containers), pytest 9.0.2, Python AST & difflib mutation testing, Typer, Rich, Pydantic v2, FastAPI, Uvicorn, httpx, ruff, uv, Git worktrees, Gemini API (gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-flash-lite-latest), Groq fallback (openai/gpt-oss-120b), and multi-repo adapters for TypeScript/vitest (zod) & C++/CMake/CTest (jsoncpp).
+Python 3.12/3.13, Harbor v0.25.x (harbor==0.25.*), Docker Desktop (SHA-256 pinned python:3.12.8-slim-bookworm containers), pytest 9.0.2, Python AST and difflib mutation testing, Typer, Rich, Pydantic v2, FastAPI, Uvicorn, httpx, ruff, uv, Git worktrees, Gemini API (gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-flash-lite-latest), Groq fallback (openai/gpt-oss-120b), and adapters for TypeScript/vitest (zod) and C++/CMake/CTest (jsoncpp).
 ```
 
 ### GitHub Public Repository Link
-- `https://github.com/Jeffreyryan2005/HarborForge`
+`https://github.com/Jeffreyryan2005/HarborForge`
 
-### Solution Deck to Upload
-- [HarborForge_Solution_Deck.pptx](HarborForge_Solution_Deck.pptx) *(generated in `docs/HarborForge_Solution_Deck.pptx`, 10 slides with embedded architecture/process/pillar diagrams + verified Harbor/mutation/blind-benchmark tables; export/upload as `.pptx` or `.pdf` as required by Hack2Skill upload box)*
-
-### Demo Video Recording Script
-- Follow [DEMO_GUIDE.md](DEMO_GUIDE.md) (3–5 minutes): covers `taskforge analyze`, `taskforge plan`, live `harbor lint` + `harbor run -a nop/oracle`, `taskforge mutate`, `taskforge benchmark`, and the FastAPI Inspector UI (`uv run taskforge serve --port 8088` + `reports/final_matrix.html`).
+### Solution Deck File
+- `docs/HarborForge_Solution_Deck.pptx` (10 slides, white background, embedded architecture/process/pillar figures and verified Harbor validation tables)
 
 ---
 
-## 2. Final Verification Checklist Before Clicking Submit
+## Pre-Submission Checklist
 
-- [x] **5 Orthogonal Tasks generated for `pallets/click@8.5.1`** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)
-- [x] **Pairwise Diversity**: `0.9968` across 5 distinct `VariationDimension` axes and 5 disjoint Click modules
-- [x] **Harbor Lint (`harbor==0.25.*`)**: `5/5 PASS`, canary GUIDs & zero prompt/test leakage verified
-- [x] **Harbor Docker `nop` trials**: `5/5 reward = 0.0` (`0/6 F2P`, `562/562 P2P`)
-- [x] **Harbor Docker `oracle` trials**: `5/5 reward = 1.0` (`6/6 F2P`, `562/562 P2P`)
-- [x] **Docker AST & Patch Mutation Testing**: `15/15 mutants killed (100%)`
-- [x] **LLM Spec Completeness Audit**: `5/5 PASS` (zero ambiguity notes)
-- [x] **Blind Multi-Model Evaluation**: `gemini-3.5-flash-lite` (`93.33%`), `gemini-3.1-flash-lite` (`93.33%`), `gemini-flash-lite-latest` (`36.67%`)
-- [x] **Unit Suite & Linter**: `11 passed`, `ruff` clean
-- [ ] **GitHub Push**: Push local `main` branch in `C:\Users\user\Desktop\Innodata` to `https://github.com/Jeffreyryan2005/HarborForge` and confirm repo visibility is **Public**
-- [ ] **Record & Upload Demo Video** (`docs/DEMO_GUIDE.md`) and submit on Hack2Skill
+- [x] 5 Harbor v0.25.x task packages generated under `generated_tasks/` for `pallets/click@8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)
+- [x] Pairwise diversity index `0.9968` across 5 distinct `VariationDimension` axes and 5 disjoint modules
+- [x] `harbor lint` passing for all 5 tasks
+- [x] Harbor Docker `nop`: `5/5` return `0.0` (`0/6` F2P, `562/562` P2P)
+- [x] Harbor Docker `oracle`: `5/5` return `1.0` (`6/6` F2P, `562/562` P2P)
+- [x] Docker AST/patch mutation testing: `15/15` mutants killed (`100%`)
+- [x] Spec completeness audits: `5/5` PASS
+- [x] Blind multi-model benchmark (`reports/benchmark_results.json`): `gemini-3.5-flash-lite` (`93.33%`), `gemini-3.1-flash-lite` (`93.33%`), `gemini-flash-lite-latest` (`36.67%`)
+- [x] Unit test suite (`11 passed`) and `ruff` checks clean
+- [x] Repository pushed to `https://github.com/Jeffreyryan2005/HarborForge` on `main`
+- [ ] Confirm GitHub repository visibility is Public
+- [ ] Record demo walkthrough (`docs/DEMO_GUIDE.md`) and submit form with `docs/HarborForge_Solution_Deck.pptx`
