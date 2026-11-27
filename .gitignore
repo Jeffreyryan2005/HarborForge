@@ -6,6 +6,7 @@
 # Caches & temporary working dirs
 .cache_repos/
 jobs/
+demo/
 .tmp_work/
 __pycache__/
 *.py[cod]
